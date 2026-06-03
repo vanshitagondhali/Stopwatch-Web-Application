@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{
+height:100vh;display:flex;justify-content:center;align-items:center;
+background:linear-gradient(to right,#141e30,#243b55)
+}
+.container{
+width:350px;background:#fff;padding:30px;border-radius:20px;
+text-align:center;box-shadow:0 5px 15px rgba(0,0,0,.3)
+}
+.time{font-size:45px;margin:20px 0;font-weight:bold}
+button{
+padding:10px 18px;margin:5px;border:none;border-radius:8px;
+cursor:pointer;color:#fff
+}
+#start{background:#4CAF50}
+#pause{background:#ff9800}
+#reset{background:#f44336}
+#lap{background:#2196F3}
+button:hover{transform:scale(1.05)}
+.laps{margin-top:20px;max-height:200px;overflow:auto;text-align:left}
+li{
+list-style:none;background:#f1f1f1;
+padding:8px;margin:5px 0;border-radius:5px
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Stopwatch</h1>
+<div class="time" id="display">00:00:00</div>
+<button id="start">Start</button>
+<button id="pause">Pause</button>
+<button id="reset">Reset</button>
+<button id="lap">Lap</button>
+<div class="laps">
+<h3>Lap Times</h3>
+<ul id="lapList"></ul>
+</div>
+</div>
+<script>
+let h=0,m=0,s=0,timer=null;
+
+const d=document.getElementById("display"),
+lap=document.getElementById("lapList");
+function show(){
+d.innerText=
+`${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+start.onclick=()=>{
+if(timer) return;
+timer=setInterval(()=>{
+s++;
+if(s==60){s=0;m++}
+if(m==60){m=0;h++}
+show();
+},1000);
+};
+pause.onclick=()=>{
+clearInterval(timer);
+timer=null;
+};
+reset.onclick=()=>{
+clearInterval(timer);
+timer=null;
+h=m=s=0;
+show();
+lap.innerHTML="";
+};
+lap.onclick=()=>{
+if(!h&&!m&&!s) return;
+let li=document.createElement("li");
+li.innerText=`Lap ${lap.children.length+1} : ${d.innerText}`;
+lap.appendChild(li);
+};
+</script>
+</body>
+</html>
